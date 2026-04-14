@@ -46,7 +46,6 @@ http://tenant2.local
       ┌──────────────┐    ┌──────────────┐    ┌──────────────┐
       │ MariaDB DB1  │    │ MariaDB DB2  │    │ MariaDB DBN  │
       └──────────────┘    └──────────────┘    └──────────────┘
-
               │
               ▼
    ┌──────────────────────────────┐
@@ -54,7 +53,6 @@ http://tenant2.local
    │ - Uploads                    │
    │ - WP Content                 │
    └──────────────────────────────┘
-
               │
               ▼
    ┌──────────────────────────────┐
@@ -64,18 +62,7 @@ http://tenant2.local
    │  Grafana     → Dashboards    │
    │  (Optional Loki → Logs)      │
    └──────────────────────────────┘
-
-              │
-              ▼
-   ┌──────────────────────────────┐
-   │        CI/CD Pipeline        │
-   │      (GitHub Actions)        │
-   │ - Linting                    │
-   │ - Security Checks            │
-   │ - Build Artifacts            │
-   │ - Versioning & Rollback      │
-   └──────────────────────────────┘
-
+   
 ---
 
 ## 📊 Monitoring
