@@ -24,10 +24,57 @@ http://tenant2.local
 
 ## 🏗️ Architecture
 
-Browser → Nginx → WordPress → MariaDB
+                          ┌──────────────────────┐
+                          │      End Users       │
+                          │  (Browser / Client)  │
+                          └─────────┬────────────┘
+                                    │
+                                    ▼
+                          ┌──────────────────────┐
+                          │        Nginx         │
+                          │   Reverse Proxy LB   │
+                          └─────────┬────────────┘
+                ┌───────────────────┼───────────────────┐
+                │                   │                   │
+                ▼                   ▼                   ▼
+      ┌────────────────┐  ┌────────────────┐  ┌────────────────┐
+      │  Tenant 1      │  │  Tenant 2      │  │  Tenant N      │
+      │ WordPress App  │  │ WordPress App  │  │ WordPress App  │
+      └───────┬────────┘  └───────┬────────┘  └───────┬────────┘
+              │                   │                   │
+              ▼                   ▼                   ▼
+      ┌──────────────┐    ┌──────────────┐    ┌──────────────┐
+      │ MariaDB DB1  │    │ MariaDB DB2  │    │ MariaDB DBN  │
+      └──────────────┘    └──────────────┘    └──────────────┘
 
-Observability:
-Prometheus + Grafana
+              │
+              ▼
+   ┌──────────────────────────────┐
+   │ Persistent Storage (Volumes) │
+   │ - Uploads                    │
+   │ - WP Content                 │
+   └──────────────────────────────┘
+
+              │
+              ▼
+   ┌──────────────────────────────┐
+   │     Observability Stack      │
+   │                              │
+   │  Prometheus  → Metrics       │
+   │  Grafana     → Dashboards    │
+   │  (Optional Loki → Logs)      │
+   └──────────────────────────────┘
+
+              │
+              ▼
+   ┌──────────────────────────────┐
+   │        CI/CD Pipeline        │
+   │      (GitHub Actions)        │
+   │ - Linting                    │
+   │ - Security Checks            │
+   │ - Build Artifacts            │
+   │ - Versioning & Rollback      │
+   └──────────────────────────────┘
 
 ---
 
