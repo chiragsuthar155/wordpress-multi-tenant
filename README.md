@@ -48,20 +48,17 @@ http://tenant2.local
       └──────────────┘    └──────────────┘    └──────────────┘
               │
               ▼
-   ┌──────────────────────────────┐
-   │ Persistent Storage (Volumes) │
-   │ - Uploads                    │
-   │ - WP Content                 │
-   └──────────────────────────────┘
+   ┌────────────────────┐
+   │ Persistent Storage │
+   └────────────────────┘
               │
               ▼
-   ┌──────────────────────────────┐
-   │     Observability Stack      │
-   │                              │
-   │  Prometheus  → Metrics       │
-   │  Grafana     → Dashboards    │
-   │  (Optional Loki → Logs)      │
-   └──────────────────────────────┘
+   ┌───────────────────────┐
+   │     Observability     │
+   │  Prometheus→ Metrics  │
+   │  Grafana → Dashboards │
+   │  ( Loki → Logs)       │
+   └───────────────────────┘
    
 ---
 
